@@ -1,0 +1,19 @@
+# Laravel
+todo-app/vendor/
+todo-app/.env
+todo-app/storage/*.key
+todo-app/storage/logs/
+todo-app/bootstrap/cache/
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
