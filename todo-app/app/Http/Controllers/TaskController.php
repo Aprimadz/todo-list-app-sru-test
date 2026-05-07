@@ -55,8 +55,6 @@ class TaskController extends Controller
             'success' => true,
             'message' => 'Task berhasil diupdate.',
             'data' => $task,
-
-
         ]);
     }
 

@@ -3,17 +3,16 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API_URL = "http://localhost:8000/api";
+const API_URL = "http://localhost:8000/api"; // laravel backend
 
 export default function Home() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState("all"); // all, active, completed
+  const [filter, setFilter] = useState("all");
   const [toast, setToast] = useState(null);
 
-  // state untuk edit modal
   const [editTask, setEditTask] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
@@ -22,7 +21,7 @@ export default function Home() {
     fetchTasks();
   }, []);
 
-  // tampilkan toast lalu hilangkan setelah 3 detik
+  // toast auto-hide
   function showToast(message) {
     setToast(message);
     setTimeout(() => setToast(null), 3000);
@@ -82,7 +81,7 @@ export default function Home() {
     }
   }
 
-  // buka modal edit dan isi form dengan data task yang dipilih
+  // buka modal edit
   function openEditModal(task) {
     setEditTask(task);
     setEditTitle(task.title);
@@ -106,7 +105,7 @@ export default function Home() {
     }
   }
 
-  // filter tasks berdasarkan tab yang dipilih
+  // filter tasks
   const filteredTasks = tasks.filter((task) => {
     if (filter === "active") return !task.is_completed;
     if (filter === "completed") return task.is_completed;

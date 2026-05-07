@@ -8,7 +8,7 @@ const geistSans = Geist({
 
 export const metadata = {
   title: "To-Do List App",
-  description: "Aplikasi manajemen daftar tugas sederhana",
+  description: "Simple to-do list app",
 };
 
 export default function RootLayout({ children }) {
