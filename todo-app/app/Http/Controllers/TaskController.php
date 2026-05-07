@@ -59,4 +59,15 @@ class TaskController extends Controller
 
         ]);
     }
+
+    // hapus task
+    public function destroy(Task $task): JsonResponse
+    {
+        $task->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Task berhasil dihapus.',
+        ]);
+    }
 }
